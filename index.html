@@ -64,7 +64,16 @@ h2.sec button{border:0;background:none;color:var(--ink);font-size:13px;font-weig
 
 /* home */
 .health{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;box-shadow:var(--shadow)}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qtag{font-size:15px;font-weight:800;color:var(--ink);background:var(--soft);padding:6px 12px;border-radius:999px;font-variant-numeric:tabular-nums;flex:none}
+.hero-ph{position:relative;height:210px;border-radius:24px;background:#fff;box-shadow:var(--shadow);display:grid;place-items:center;font-size:84px;overflow:hidden}
+.hero-ph img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.hero-ph .x{position:absolute;right:10px;top:10px;margin:0;background:rgba(255,255,255,.92)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 2px}
+.tag{font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.ov{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px}
+.ov:first-child{border-top:0}
+.ov span{color:var(--muted);font-weight:700}.ov b{font-weight:800;text-align:right}
 .tile{border:0;background:var(--surface);border-radius:18px;padding:12px 12px 10px;text-align:left;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px;min-height:78px}
 .tile b{font-size:28px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 .tile span{font-size:12.5px;color:var(--muted);font-weight:700}
@@ -83,8 +92,8 @@ h2.sec button{border:0;background:none;color:var(--ink);font-size:13px;font-weig
 /* rows */
 .row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .row:first-child{border-top:0}
-.thumb{width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:26px;overflow:hidden;flex:none}
-.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb{width:68px;height:68px;border-radius:18px;background:var(--soft);display:grid;place-items:center;font-size:36px;overflow:hidden;flex:none}
+.thumb img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
 .pinfo{flex:1;min-width:0;border:0;background:none;padding:0;text-align:left;display:flex;align-items:center;gap:12px}
 .ptxt{min-width:0;flex:1}
 .ptxt b{display:block;font-size:15.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -188,8 +197,11 @@ nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(sa
 .grab{width:42px;height:5px;border-radius:5px;background:#C9D3CB;margin:0 auto 10px}
 .sheet-head{display:flex;gap:12px;align-items:center;margin-bottom:6px}
 .sheet-head h2{margin:2px 0;font-size:20px;line-height:1.2;letter-spacing:-.2px}
-.big-th{width:68px;height:68px;border-radius:20px;background:#fff;display:grid;place-items:center;font-size:38px;overflow:hidden;flex:none;box-shadow:var(--shadow)}
-.big-th img{width:100%;height:100%;object-fit:cover}
+.big-th{width:104px;height:104px;border-radius:24px;background:#fff;display:grid;place-items:center;font-size:52px;overflow:hidden;flex:none;box-shadow:var(--shadow)}
+.big-th img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+#lightbox{background:rgba(10,20,18,.84);z-index:80;cursor:zoom-out}
+#lightbox img{width:min(86vw,400px);height:auto;max-height:78vh;border-radius:24px;background:#fff;object-fit:contain;box-shadow:0 24px 70px rgba(0,0,0,.45);animation:pop .2s ease-out}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
 .x{margin-left:auto;align-self:flex-start;border:0;background:#fff;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;box-shadow:var(--shadow);flex:none}
 .meta{font-size:12.5px;color:var(--muted);font-weight:600}
 label.f{display:block;font-size:13px;font-weight:800;margin:16px 0 6px;color:var(--muted)}
@@ -218,7 +230,7 @@ details.more[open]{padding-bottom:12px}
 .bigopt.primary small{color:rgba(255,255,255,.75)}
 .tiles2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .ptile{min-width:0;border:0;background:var(--surface);border-radius:16px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:var(--shadow)}
-.ptile .thumb{width:52px;height:52px}
+.ptile .thumb{width:84px;height:84px;border-radius:20px;font-size:40px}
 .ptile b{font-size:11.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
 .picker{background:var(--bg);border-radius:28px;padding:22px;width:calc(100% - 32px);max-width:420px;text-align:center;animation:up .28s}
 .picker h2{margin:6px 0 2px}
@@ -285,6 +297,7 @@ details.more[open]{padding-bottom:12px}
 <button class="fab" onclick="openAddMenu()" data-al="addTitle" data-ic="plus" data-ics="28"></button>
 
 <div class="overlay hidden" id="sheet" role="dialog" aria-modal="true" onclick="if(event.target===this)closeSheet()"><div class="sheet-body" id="sheetBody"></div></div>
+<div class="overlay center hidden" id="lightbox" role="dialog" aria-modal="true" onclick="closeLB()"><img id="lbImg" alt=""></div>
 <div class="overlay center hidden" id="picker" role="dialog" aria-modal="true"><div class="picker" id="pickerBody"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -311,6 +324,7 @@ const L={
 zh:{brand:'屋企寶庫',brandSub:'Home Stash',loading:'執緊屋企啲嘢…',who:'揀人',search:'搵嘢…',
  navHome:'首頁',navStock:'庫存',navShop:'購物',addTitle:'入貨',
  gMorn:'早晨',gAft:'午安',gEve:'晚安',todayAttn:'今日有啲嘢要留意',todayOk:'今日一切正常，貨源充足 ✨',health:'屋企健康分',
+ tItems:'全部貨品',tOut:'冇貨',recent:'最近加入',outStock:'冇貨',outBadge:'冇貨',overview:'概覽',totQty:'總數量',soonest:'最快到期',minLevel:'最低存量',
  tExp:'快過期',tLow:'唔夠貨',tBuy:'要買',cabinets:'儲物櫃',useFirst:'先食呢啲',runLow:'唔夠貨',seeAll:'睇晒',
  items:n=>`${n} 件`,cabExp:n=>`${n} 件快過期`,cabOk:'一切正常',cabEmpty:'未有嘢',
  used1:'用咗 1',onList:'已喺清單',addList:'加入清單',
@@ -336,6 +350,7 @@ zh:{brand:'屋企寶庫',brandSub:'Home Stash',loading:'執緊屋企啲嘢…',w
 en:{brand:'Home Stash',brandSub:'屋企寶庫',loading:'Tidying up…',who:'Who?',search:'Search items…',
  navHome:'Home',navStock:'Stock',navShop:'Shop',addTitle:'Add stock',
  gMorn:'Good morning',gAft:'Good afternoon',gEve:'Good evening',todayAttn:'A few things need your attention today',todayOk:'Everything is stocked and fresh today ✨',health:'Home health',
+ tItems:'Total items',tOut:'Out of stock',recent:'Recently added',outStock:'Out of stock',outBadge:'Out of stock',overview:'Overview',totQty:'Total quantity',soonest:'Soonest expiry',minLevel:'Minimum level',
  tExp:'Expiring',tLow:'Running low',tBuy:'To buy',cabinets:'Cabinets',useFirst:'Use these first',runLow:'Running low',seeAll:'See all',
  items:n=>`${n} item${n===1?'':'s'}`,cabExp:n=>`${n} expiring`,cabOk:'All good',cabEmpty:'Empty',
  used1:'Use 1',onList:'On the list',addList:'Add to list',
@@ -410,7 +425,9 @@ function derive(){
   const exp=d.stock.filter(s=>s.daysLeft!=null&&s.daysLeft<=EXP).sort((a,b)=>a.daysLeft-b.daysLeft);
   const low=d.items.filter(i=>Number(i.minQty)>0&&(tot[keyOf(i)]||0)<Number(i.minQty))
     .map(i=>({key:keyOf(i),name:i.name,emoji:i.emoji,image:i.image,unit:i.unit,have:tot[keyOf(i)]||0,minQty:Number(i.minQty)}));
-  return {tot,exp,low};
+  const out=d.items.filter(i=>(tot[keyOf(i)]||0)===0)
+    .map(i=>({key:keyOf(i),name:i.name,emoji:i.emoji,image:i.image,unit:i.unit,have:0,minQty:Number(i.minQty)||0}));
+  return {tot,exp,low,out};
 }
 
 /* ===== helpers ===== */
@@ -506,29 +523,41 @@ function renderHome(){
   const d=S.data,h=new Date().getHours(),me=(d.members||[]).find(x=>x.name===S.me);
   const greet=h<12?t('gMorn'):h<18?t('gAft'):t('gEve');
   const hp=Number(d.health)||0,mood=hp>=90?'😍':hp>=70?'🙂':hp>=40?'😬':'😱';
-  const buy=d.shop.filter(x=>!x.done).length,attn=D.exp.length+D.low.length;
+  const lowOnly=D.low.filter(i=>i.have>0),attn=D.exp.length+D.low.length+D.out.length;
+  const totalQty=d.stock.reduce((a,s)=>a+s.qty,0);
   const st=cabStats();
+  const seen=new Set(),recent=[];
+  for(let i=d.stock.length-1;i>=0&&recent.length<5;i--){const s=d.stock[i];if(seen.has(s.key))continue;seen.add(s.key);recent.push(s);}
+  const recentRows=recent.map(s=>`<div class="row"><button class="pinfo" onclick="openKey('${jsq(s.key)}')"><div class="thumb">${thumb(s)}</div>
+    <div class="ptxt"><b>${esc(s.name)}</b><div class="pmeta">${badge(s.daysLeft)}<span>${locLabel(s.location)}</span></div></div></button>
+    <span class="qtag">×${D.tot[s.key]||0}</span></div>`).join('');
+  const outRows=D.out.slice(0,5).map(i=>{const on=onList(i.name);return `<div class="row"><div class="thumb">${thumb(i)}</div>
+    <div class="ptxt"><b>${esc(i.name)}</b><div class="pmeta"><span class="badge b-red">${t('outBadge')}</span></div></div>
+    <button class="act" ${on?'disabled':''} onclick="quickShop('${jsq(i.name)}')">${on?ic('check',16)+t('onList'):ic('plus',16)+t('addList')}</button></div>`;}).join('');
   const useRows=D.exp.slice(0,5).map(s=>`<div class="row"><div class="thumb">${thumb(s)}</div>
     <div class="ptxt"><b>${esc(s.name)}</b><div class="pmeta">${badge(s.daysLeft)}<span>${locLabel(s.location)} · ×${s.qty}</span></div></div>
     <button class="act go" onclick="useLot('${s.id}')">${ic('check',16)}${t('used1')}</button></div>`).join('');
-  const lowRows=D.low.slice(0,5).map(i=>{const on=onList(i.name);return `<div class="row"><div class="thumb">${thumb(i)}</div>
+  const lowRows=lowOnly.slice(0,5).map(i=>{const on=onList(i.name);return `<div class="row"><div class="thumb">${thumb(i)}</div>
     <div class="ptxt"><b>${esc(i.name)}</b><div class="pmeta"><span>${i.have} / ${i.minQty} ${esc(nm(i.unit||''))}</span></div></div>
     <button class="act" ${on?'disabled':''} onclick="quickShop('${jsq(i.name)}')">${on?ic('check',16)+t('onList'):ic('plus',16)+t('addList')}</button></div>`;}).join('');
   $('tab-home').innerHTML=`
     <h1>${greet}${me?', '+esc(me.name):''}</h1>
     <p class="lead">${attn?t('todayAttn'):t('todayOk')}</p>
     <div class="tiles">
+      <button class="tile" onclick="openCab('all')"><b>${totalQty}</b><span>${t('tItems')}</span></button>
       <button class="tile ${D.exp.length?'hot':''}" onclick="goFilter('exp')"><b>${D.exp.length}</b><span>${t('tExp')}</span></button>
-      <button class="tile ${D.low.length?'warm':''}" onclick="goFilter('low')"><b>${D.low.length}</b><span>${t('tLow')}</span></button>
-      <button class="tile" onclick="go('shop')"><b>${buy}</b><span>${t('tBuy')}</span></button>
+      <button class="tile ${lowOnly.length?'warm':''}" onclick="goFilter('low')"><b>${lowOnly.length}</b><span>${t('tLow')}</span></button>
+      <button class="tile ${D.out.length?'hot':''}" onclick="document.getElementById('outSec')&&document.getElementById('outSec').scrollIntoView({behavior:'smooth'})"><b>${D.out.length}</b><span>${t('tOut')}</span></button>
     </div>
     <h2 class="sec">${t('cabinets')}<span class="health" style="text-transform:none;letter-spacing:0;font-size:12.5px;padding:4px 10px">${mood} ${t('health')} ${hp}</span></h2>
     <div class="doors">${CABS.map(([id,e,c])=>{const x=st[id];return `<button class="door cab-${c}" onclick="openCab('${id}')">
       <span class="de">${e}</span><b>${esc(cabName(id))}</b>
       <span class="dn">${x.qty}</span><span class="dsub ${x.exp?'alert':''}">${x.qty?(x.exp?t('cabExp',x.exp):t('cabOk')):t('cabEmpty')}</span></button>`;}).join('')}</div>
     ${st[UNS].qty?`<button class="chip sm" style="margin-top:10px" onclick="openCab('${UNS}')">📦 ${t('unsorted')} · ${st[UNS].qty}</button>`:''}
+    ${recent.length?`<h2 class="sec">${t('recent')}<button onclick="openCab('all')">${t('seeAll')}</button></h2><div class="card">${recentRows}</div>`:''}
     ${D.exp.length?`<h2 class="sec">${t('useFirst')}${D.exp.length>5?`<button onclick="goFilter('exp')">${t('seeAll')}</button>`:''}</h2><div class="card">${useRows}</div>`:''}
-    ${D.low.length?`<h2 class="sec">${t('runLow')}${D.low.length>5?`<button onclick="goFilter('low')">${t('seeAll')}</button>`:''}</h2><div class="card">${lowRows}</div>`:''}
+    ${lowOnly.length?`<h2 class="sec">${t('runLow')}${lowOnly.length>5?`<button onclick="goFilter('low')">${t('seeAll')}</button>`:''}</h2><div class="card">${lowRows}</div>`:''}
+    ${D.out.length?`<h2 class="sec" id="outSec">${t('outStock')}</h2><div class="card">${outRows}</div>`:''}
     <div class="btns"><button class="btn wa" onclick="shareWA()">${t('waShare')}</button></div>`;
 }
 
@@ -714,7 +743,12 @@ function lotsBoxHTML(info){
   const lots=(info.barcode||info.name)?S.data.stock.filter(s=>s.key===keyOf(info)).sort((a,b)=>dl(a)-dl(b)):[];
   if(!lots.length)return '';
   const total=lots.reduce((a,s)=>a+s.qty,0);
-  return `<h2 class="sec" style="margin-top:14px">${t('atHome')} · ${total}</h2><div class="card">${lots.map(lotRow).join('')}</div>`;
+  const soon=Math.min(...lots.map(dl)),minQ=Number(info.minQty)||0;
+  return `<h2 class="sec" style="margin-top:14px">${t('overview')}</h2><div class="card">
+      <div class="ov"><span>${t('totQty')}</span><b>${total} ${esc(nm(lots[0].unit||''))}</b></div>
+      <div class="ov"><span>${t('soonest')}</span><b>${badge(soon)}</b></div>
+      ${minQ>0?`<div class="ov"><span>${t('minLevel')}</span><b>${minQ}</b></div>`:''}</div>
+    <h2 class="sec" style="margin-top:14px">${t('atHome')} · ${total}</h2><div class="card">${lots.map(lotRow).join('')}</div>`;
 }
 function refreshSheetLots(){
   const box=$('lotsBox');if(!box||!S.sheetInfo||$('sheet').classList.contains('hidden'))return;
@@ -734,10 +768,11 @@ function renderItemSheet(info,opts={}){
   const tag={mine:t('tagMine'),off:t('tagOff'),new:t('tagNew'),manual:t('tagManual'),ai:t('tagAi')}[info.source]||'';
   const q=t('quick'),qd=[3,7,14,30,90,182,365];
   openSheet(`
-    <div class="sheet-head"><div class="big-th" id="bigEm">${info.image?`<img src="${esc(info.image)}" alt="">`:em}</div>
-      <div style="min-width:0"><span class="pill">${tag}</span><h2>${esc(info.name||t('unknown'))}</h2>
-      <div class="meta">${info.brand?esc(info.brand)+' · ':''}${info.barcode?'🔢 '+esc(info.barcode):''}</div></div>
+    <div class="hero-ph"><div id="bigEm" style="width:100%;height:100%;display:grid;place-items:center">${info.image?`<img src="${esc(info.image)}" alt="">`:em}</div>
       <button class="x" onclick="closeSheet()" aria-label="Close">${ic('x',18)}</button></div>
+    <div class="tags">${tag?`<span class="pill" style="padding:5px 11px;font-size:12px">${tag}</span>`:''}${[...new Set(lots.map(l=>l.location))].map(l=>`<span class="tag">${locLabel(l)}</span>`).join('')}<span class="tag">${catEmoji(cat)} ${esc(catName(cat))}</span></div>
+    <h2 style="margin:10px 2px 2px;font-size:22px;line-height:1.2;letter-spacing:-.2px">${esc(info.name||t('unknown'))}</h2>
+    <div class="meta" style="margin:0 2px">${info.brand?esc(info.brand)+' · ':''}${info.barcode?'🔢 '+esc(info.barcode):''}</div>
     <div id="lotsBox">${lotsBoxHTML(info)}</div>
     <form id="f" onsubmit="saveItem(event)">
       <h2 class="sec" style="margin-top:18px">${t('addStock')}</h2>
@@ -792,15 +827,26 @@ function saveItem(e){
   act('addStock',[p]);
 }
 /* photo for items without a barcode — shrunk to a small image and kept in the Sheet */
+/* 相片：最大 480px，盡量保持清晰；Sheet 每格上限 5 萬字，所以逐步降畫質/尺寸直至放得落 */
+function shrinkFit(img,max){
+  const LIMIT=46000;let data='';
+  for(let m=max;m>=200;m=Math.round(m*0.8)){
+    for(let q=0.85;q>=0.4;q-=0.15){data=shrink(img,m,q);if(data.length<=LIMIT)return data;}
+  }
+  return data;
+}
+function lightbox(src){$('lbImg').src=src;$('lightbox').classList.remove('hidden');}
+function closeLB(){$('lightbox').classList.add('hidden');}
+document.addEventListener('click',e=>{
+  const im=e.target.closest&&e.target.closest('.thumb img,.big-th img,.hero-ph img');
+  if(!im)return;e.preventDefault();e.stopPropagation();lightbox(im.currentSrc||im.src);
+},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLB();});
 function takePhoto(input){
   const f=input.files[0];if(!f)return;
   const img=new Image(),url=URL.createObjectURL(f);
   img.onload=()=>{
-    const max=200,r=Math.min(1,max/Math.max(img.width,img.height));
-    const c=document.createElement('canvas');c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);
-    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-    let q=0.75,data=c.toDataURL('image/jpeg',q);
-    while(data.length>40000&&q>0.3){q-=0.15;data=c.toDataURL('image/jpeg',q);}
+    const data=shrinkFit(img,480);
     URL.revokeObjectURL(url);
     $('f').image.value=data;
     $('bigEm').innerHTML=`<img src="${data}" alt="">`;
@@ -862,7 +908,7 @@ async function scanPhoto(input){
   let r;
   try{r=await runPin('readPhoto',shrink(img,1280,0.85).split(',')[1]);}catch(e){r={error:'ai'};}
   if(!r||r.error){closeSheet();toast(r&&r.error==='nokey'?t('aiOff'):t('aiErr'));return;}
-  const th=shrink(img,200,0.7);
+  const th=shrinkFit(img,480);
   if(r.barcode){
     beep();busyMsg(t('lookingUp'));
     let info;try{info=await runPin('lookupBarcode',r.barcode);}catch(e){info={source:'new',barcode:r.barcode};}
