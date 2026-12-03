@@ -104,7 +104,8 @@ h2.sec button{border:0;background:none;color:var(--ink);font-size:13px;font-weig
 .thumb img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
 .pinfo{flex:1;min-width:0;border:0;background:none;padding:0;text-align:left;display:flex;align-items:center;gap:12px}
 .ptxt{min-width:0;flex:1}
-.ptxt b{display:block;font-size:15.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ptxt b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:15.5px;font-weight:700;line-height:1.25;overflow:hidden;word-break:break-word}
+.row{min-width:0}
 .pmeta{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:12.5px;color:var(--muted);font-weight:600;flex-wrap:wrap}
 .badge{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
 .b-red{background:var(--red-s);color:var(--red)} .b-org{background:var(--org-s);color:#B4530A}
@@ -147,6 +148,8 @@ h2.sec button{border:0;background:none;color:var(--ink);font-size:13px;font-weig
 .sechead{display:flex;align-items:center;gap:8px;margin:20px 2px 8px;font-weight:800;font-size:15px}
 .sechead .dot{width:12px;height:12px;border-radius:5px;background:var(--c)}
 .sechead small{color:var(--muted);font-weight:700;font-size:13px}
+.trashlink{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:22px;height:48px;border:1px solid var(--glass-bd);border-radius:16px;background:var(--glass);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);font-weight:800;font-size:14.5px;color:var(--muted)}
+.trow .pmeta{margin-top:3px}
 .note{background:var(--org-s);color:#8A4308;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:600;margin-top:12px}
 
 /* shop */
@@ -265,7 +268,7 @@ details.more[open]{padding-bottom:12px}
 @media (max-width:380px){.door b{font-size:12.5px}.tiles2{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:860px){
   main{max-width:860px}
-  .plist{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+  .plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
   .plist .row:nth-child(2){border-top:0}
   .overlay{align-items:center}
   .sheet-body{border-radius:28px;max-height:88vh}
@@ -347,7 +350,8 @@ zh:{brand:'屋企寶庫',brandSub:'Home Stash',loading:'執緊屋企啲嘢…',w
  atHome:'屋企有',addStock:'入貨',fName:'名稱',namePh:'例如：維他奶 / 雞蛋 / 廁紙',addPhoto:'影張相',changePhoto:'換相',photoSaved:'📸 相片已加入',
  fCab:'放邊個櫃',pickCab:'請揀個櫃',fQty:'數量',fExpDate:'到期日',quick:['+3日','+1週','+2週','+1個月','+3個月','+半年','+1年'],noExp:'冇期限',
  more:'更多資料',fCat:'分類',fUnit:'單位',unitPh:'件/包/盒/支',defUnit:'件',fMin:'少過幾多要提我補貨？',minPh:'0 = 唔使提',save:'儲存',
- added:(n,q)=>`🎉 入咗 ${n} ×${q}！`,used:n=>`😋 用咗 ${n}！`,tossConfirm:(n,q)=>`丟咗成批「${n}」×${q}？`,tossed:'🗑️ 已丟，下次早啲食啦～',
+ added:(n,q)=>`🎉 入咗 ${n} ×${q}！`,used:n=>`😋 用咗 ${n}！`,tossConfirm:(n,q)=>`丟咗成批「${n}」×${q}？（會放入垃圾桶，60 日內可還原）`,tossed:'🗑️ 已放入垃圾桶，可喺「庫存」最底還原',
+ trashBtn:'垃圾桶',trashTitle:'垃圾桶',trashTip:'丟咗或者用晒嘅貨會保留 60 日，撳「還原」就攞返出嚟。',trashEmpty:'垃圾桶係空嘅 ✨',trashLoading:'載入中…',restore:'還原',restored:n=>`♻️ 已還原 ${n}`,
  addedShop:'🛒 已加入購物清單',boughtToast:'✅ 買咗！',cleared:'🧹 清理好喇',refreshed:'🔄 已更新',offline:'離線中：顯示上次嘅資料',
  bNoExp:'冇期限',bExpired:d=>`過期 ${d} 日`,bToday:'今日到期',bDays:d=>`${d} 日`,bMonths:n=>`${n} 個月`,bYears:n=>`${n} 年`,
  shopTitle:'購物清單',shopPh:'要買咩？',toBuy:'要買',bought:'已買',clearBought:'清除已買',waShare:'Send 去 WhatsApp',noShop:'冇嘢要買 🎉',
@@ -373,7 +377,8 @@ en:{brand:'Home Stash',brandSub:'屋企寶庫',loading:'Tidying up…',who:'Who?
  atHome:'At home',addStock:'Add stock',fName:'Name',namePh:'e.g. Soy milk / Eggs / Toilet paper',addPhoto:'Take photo',changePhoto:'Change photo',photoSaved:'📸 Photo added',
  fCab:'Which cabinet?',pickCab:'Please pick a cabinet',fQty:'Quantity',fExpDate:'Expiry date',quick:['+3d','+1wk','+2wk','+1mo','+3mo','+6mo','+1yr'],noExp:'No expiry',
  more:'More details',fCat:'Category',fUnit:'Unit',unitPh:'pcs / pack / box / bottle',defUnit:'pcs',fMin:'Remind me when below',minPh:'0 = no reminder',save:'Save',
- added:(n,q)=>`🎉 Added ${n} ×${q}!`,used:n=>`😋 Used ${n}!`,tossConfirm:(n,q)=>`Throw away all of "${n}" ×${q}?`,tossed:'🗑️ Thrown away — eat it sooner next time!',
+ added:(n,q)=>`🎉 Added ${n} ×${q}!`,used:n=>`😋 Used ${n}!`,tossConfirm:(n,q)=>`Throw away all of "${n}" ×${q}? (It goes to the Trash and can be restored for 60 days.)`,tossed:'🗑️ Moved to Trash — restore it from the bottom of Stock',
+ trashBtn:'Trash',trashTitle:'Trash',trashTip:'Tossed or used-up items stay here for 60 days. Tap Restore to bring them back.',trashEmpty:'Trash is empty ✨',trashLoading:'Loading…',restore:'Restore',restored:n=>`♻️ ${n} restored`,
  addedShop:'🛒 Added to shopping list',boughtToast:'✅ Bought!',cleared:'🧹 Cleared',refreshed:'🔄 Updated',offline:'Offline: showing the last saved data',
  bNoExp:'No expiry',bExpired:d=>`Expired ${d}d ago`,bToday:'Expires today',bDays:d=>d===1?'1 day':`${d} days`,bMonths:n=>`${n} mo`,bYears:n=>`${n} yr`,
  shopTitle:'Shopping list',shopPh:'What to buy?',toBuy:'To buy',bought:'Bought',clearBought:'Clear bought items',waShare:'Send to WhatsApp',noShop:'Nothing to buy 🎉',
@@ -619,7 +624,8 @@ function renderStock(){
     <div class="cabtabs">${tabs.map(([id,e,lab,n])=>`<button class="ctab ${S.cab===id?'on':''}" onclick="S.cab='${id}';renderStock()"><span class="ce">${e}</span><b>${esc(lab)}</b><i>${n}</i></button>`).join('')}</div>
     <div class="filters"><div class="chips">${filt.map(([f,lab])=>`<button class="chip sm ${S.filter===f?'on':''}" onclick="S.filter='${f}';renderStock()">${lab}</button>`).join('')}</div>
       <button class="sortbtn" onclick="S.sort=S.sort==='exp'?'name':'exp';renderStock()">${ic('sort',16)}${S.sort==='exp'?t('sortExp'):t('sortName')}</button></div>
-    ${body}`;
+    ${body}
+    <button class="trashlink" onclick="openTrash()">${ic('trash',18)}${t('trashBtn')}</button>`;
 }
 
 function renderShop(){
@@ -678,6 +684,31 @@ async function tossLot(id){
   if(!confirm(t('tossConfirm',s.name,s.qty)))return;
   const q=s.qty;S.data.stock=S.data.stock.filter(x=>x.id!==id);renderAll();refreshSheetLots();toast(t('tossed'));
   act('consume',[id,q,S.me,'toss']);
+}
+/* ===== trash bin: tossed / used-up batches are kept 60 days and can be restored ===== */
+let TR=[];
+async function openTrash(){
+  openSheet(`<div class="sheet-head"><div style="min-width:0;flex:1"><h2>🗑️ ${t('trashTitle')}</h2><div class="meta">${t('trashTip')}</div></div>
+    <button class="x" onclick="closeSheet()" aria-label="Close">${ic('x',18)}</button></div><div id="trashBox"><p class="empty">${t('trashLoading')}</p></div>`);
+  try{TR=await runPin('getTrash');}catch(e){const b=$('trashBox');if(b)b.innerHTML=`<p class="empty">${esc(e.message||String(e))}</p>`;return;}
+  renderTrash();
+}
+function renderTrash(){
+  const box=$('trashBox');if(!box)return;
+  if(!Array.isArray(TR)||!TR.length){box.innerHTML=`<div class="card"><p class="empty">${t('trashEmpty')}</p></div>`;return;}
+  box.innerHTML=`<div class="card">${TR.map(x=>`<div class="row trow"><div class="thumb">${thumb(x)}</div>
+    <div class="ptxt"><b>${esc(x.name)}</b><div class="pmeta"><span>${locLabel(x.location)} · ×${x.qty} ${esc(nm(x.unit))}</span></div>
+      <div class="pmeta"><span>${x.why==='toss'?'🗑️':'😋'} ${esc(nm(x.by))} · ${esc(String(x.at||'').slice(5))}</span></div></div>
+    <button class="act go" onclick="restoreLot('${jsq(x.id)}')">♻️ ${t('restore')}</button></div>`).join('')}</div>`;
+}
+async function restoreLot(id){
+  if(!needMe())return;
+  const x=TR.find(i=>i.id===id);if(!x)return;
+  TR=TR.filter(i=>i.id!==id);renderTrash();
+  S.data.stock.push({id:'tmp'+Date.now(),key:keyOf(x),name:x.name,emoji:x.emoji,image:x.image,unit:x.unit,category:x.category,barcode:x.barcode,qty:x.qty,location:x.location,daysLeft:x.expiry?dayDiff(S.data.today,x.expiry):null});
+  renderAll();toast(t('restored',x.name));pop(['♻️','✨'],6);
+  const d=await act('restoreLot',[id,S.me]);
+  if(!d){try{TR=await runPin('getTrash');renderTrash();}catch(e){}}
 }
 function nowStamp(){return new Date().toISOString().slice(0,16).replace('T',' ');}
 function pushShop(name){S.data.shop.push({id:'tmp'+Date.now(),name,done:false,by:S.me,at:nowStamp()});}
